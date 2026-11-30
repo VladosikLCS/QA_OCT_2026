@@ -1,3 +1,4 @@
+
 package org.prog.session9;
 
 import java.util.HashMap;
@@ -5,30 +6,52 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-//TODO: Make a data structure that will:
-//      - Attach unique contacts to individual phones (create contact object OR make it Map)
-//      - Add method that will return phone number of a contact by its name
-//      - Add method that will return contact name by its number
-//      example: Contact "Bob" has phone "123456789"
-//      method 1: accepts "Bob" returns "123456789"
-//      method 2: accepts "123456789" returns "Bob"
-
 public class MoreCollections {
 
-    public static void main(String[] args) {
-        Car commonCar = new Car("Yellow", "Jeep");
-        Map<String, Set<Car>> ownedCars = new HashMap<>();
-        ownedCars.put("John", new HashSet<>());
-        ownedCars.get("John").add(new Car("Red", "Cadillac"));
-        ownedCars.get("John").add(new Car("Green", "Cadillac"));
-        ownedCars.get("John").add(new Car("Blue", "Cadillac"));
-        ownedCars.get("John").add(commonCar);
+    private Map<String, Set<Contact>> phones = new HashMap<>();
 
-        ownedCars.put("Jane", new HashSet<>());
-        ownedCars.get("Jane").add(new Car("Blue", "Ford"));
-        ownedCars.get("Jane").add(commonCar);
-        System.out.println(ownedCars);
-        commonCar.color = "Black";
-        System.out.println(ownedCars);
+    // Добавление контакта к конкретному телефону
+    public void addContact(String phoneName, Contact contact) {
+        phones.putIfAbsent(phoneName, new HashSet<>());
+        phones.get(phoneName).add(contact);
+    }
+
+    // Поиск номера по имени контакта
+    public String getPhoneNumberByName(String name) {
+        for (Set<Contact> contacts : phones.values()) {
+            for (Contact contact : contacts) {
+                if (contact.getName().equals(name)) {
+                    return contact.getPhoneNumber();
+                }
+            }
+        }
+        return null;
+    }
+
+    // Поиск имени по номеру телефона
+    public String getContactNameByNumber(String number) {
+        for (Set<Contact> contacts : phones.values()) {
+            for (Contact contact : contacts) {
+                if (contact.getPhoneNumber().equals(number)) {
+                    return contact.getName();
+                }
+            }
+        }
+        return null;
+    }
+
+    public static void main(String[] args) {
+
+        MoreCollections collection = new MoreCollections();
+
+        collection.addContact("Samsung", new Contact("Bob", "123456789"));
+        collection.addContact("Samsung", new Contact("Alice", "987654321"));
+
+        collection.addContact("iPhone", new Contact("John", "555555555"));
+
+        System.out.println(collection.getPhoneNumberByName("Bob"));
+
+        System.out.println(collection.getContactNameByNumber("987654321"));
     }
 }
+
