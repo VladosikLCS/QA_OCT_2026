@@ -1,6 +1,8 @@
 
 package org.prog.session9;
 
+import org.prog.demo.Phone;
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -8,12 +10,12 @@ import java.util.Set;
 
 public class MoreCollections {
 
-    private Map<String, Set<Contact>> phones = new HashMap<>();
+    private Map<Phone, Set<Contact>> phones = new HashMap<>();
 
     // Добавление контакта к конкретному телефону
-    public void addContact(String phoneName, Contact contact) {
-        phones.putIfAbsent(phoneName, new HashSet<>());
-        phones.get(phoneName).add(contact);
+    public void addContact(Phone phone, Contact contact) {
+        phones.putIfAbsent(phone, new HashSet<>());
+        phones.get(phone).add(contact);
     }
 
     // Поиск номера по имени контакта
@@ -44,14 +46,35 @@ public class MoreCollections {
 
         MoreCollections collection = new MoreCollections();
 
-        collection.addContact("Samsung", new Contact("Bob", "123456789"));
-        collection.addContact("Samsung", new Contact("Alice", "987654321"));
+        // Создаём телефоны
+        Phone samsung = new Phone();
+        samsung.color = "Black";
+        samsung.model = "Samsung";
 
-        collection.addContact("iPhone", new Contact("John", "555555555"));
+        Phone iPhone = new Phone();
+        iPhone.color = "White";
+        iPhone.model = "iPhone";
 
-        System.out.println(collection.getPhoneNumberByName("Bob"));
+        // Добавляем контакты к телефонам
+        collection.addContact(samsung, new Contact("Bob", "123456789"));
+        collection.addContact(samsung, new Contact("Alice", "987654321"));
+        collection.addContact(iPhone, new Contact("John", "555555555"));
 
-        System.out.println(collection.getContactNameByNumber("987654321"));
+        // Проверяем поиск номера по имени
+        System.out.println("Bob's number: "
+                + collection.getPhoneNumberByName("Bob"));
+
+        // Проверяем поиск имени по номеру
+        System.out.println("Contact name: "
+                + collection.getContactNameByNumber("987654321"));
+
+        // Проверяем несуществующий контакт
+        System.out.println("Unknown contact: "
+                + collection.getPhoneNumberByName("Mike"));
+
+        // Проверяем несуществующий номер
+        System.out.println("Unknown number: "
+                + collection.getContactNameByNumber("111111111"));
     }
 }
 

@@ -18,7 +18,8 @@ public class Phone {
 
         Phone other = (Phone) obj;
 
-        return color.equals(other.color) && model.equals(other.model);
+        return Objects.equals(color, other.color)
+                && Objects.equals(model, other.model);
     }
     @Override
     public int hashCode() {
