@@ -1,4 +1,5 @@
 
+
 package org.prog.session9;
 
 import java.util.Objects;
@@ -25,7 +26,9 @@ public class Contact {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof Contact)) return false;
+
         Contact contact = (Contact) o;
+
         return Objects.equals(name, contact.name)
                 && Objects.equals(phoneNumber, contact.phoneNumber);
     }
@@ -40,3 +43,4 @@ public class Contact {
         return name + ": " + phoneNumber;
     }
 }
+
