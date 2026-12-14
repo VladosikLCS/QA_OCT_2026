@@ -1,15 +1,18 @@
 
-package org.prog.session11;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+package org.prog.session12;
+
+import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.Assert;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
+import java.util.List;
 
 public class MyWebTest {
 
@@ -18,6 +21,7 @@ public class MyWebTest {
     @BeforeSuite
     public void setUp() {
         driver = new ChromeDriver();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
     }
 
     @AfterSuite
@@ -27,23 +31,96 @@ public class MyWebTest {
         }
     }
 
+    // Задание преподавателя: Cloudflare
     @Test
-    public void testAlloSearch() {
-        driver.get("https://allo.ua/");
+    public void testCloudFlare() throws InterruptedException {
 
-        WebElement search = driver.findElement(
-                By.xpath("//input[@type='search' or @name='q' or contains(@placeholder,'Пошук') or contains(@placeholder,'шукаю')]")
-        );
+        driver.get("https://www.cloudflare.com/");
 
-        search.sendKeys("Samsung");
+        WebDriverWait wait = new WebDriverWait(
+                driver, Duration.ofSeconds(30));
 
-        String searchText = search.getAttribute("value");
+        WebElement acceptCookiesBtn = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.id("onetrust-accept-btn-handler")));
 
-        Assert.assertEquals(searchText, "Samsung",
-                "Search input value is wrong!");
+        acceptCookiesBtn.click();
 
-        search.sendKeys(Keys.ENTER);
+        WebElement signUpBtn = driver.findElement(
+                By.partialLinkText("Start building for free"));
+
+        Actions actions = new Actions(driver);
+        actions.moveToElement(signUpBtn);
+        actions.pause(Duration.ofSeconds(5));
+        actions.click();
+        actions.perform();
+
+        Thread.sleep(5000);
+
+        System.out.println("done!");
     }
-}
+
+    // Задание преподавателя: прокрутка страницы через JavaScript
+    @Test
+    public void js() {
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        js.executeScript("window.scrollBy(0,500)");
+    }
+
+    // Задание: найти первые три телефона на ALLO
+    // и вывести код товара и процессор
+
+
+    @Test
+    public void testAlloPhones() {
+
+        driver.get("https://allo.ua/ua/catalogsearch/result/?q=iPhone");
+
+        WebDriverWait wait = new WebDriverWait(
+                driver, Duration.ofSeconds(20));
+
+        wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(
+                By.cssSelector(".product-card"), 2
+        ));
+
+        List<WebElement> products =
+                driver.findElements(By.cssSelector(".product-card"));
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        System.out.println("Найдено карточек: " + products.size());
+
+        for (int i = 0; i < 3; i++) {
+
+            WebElement product = products.get(i);
+
+            WebElement codeElement = product.findElement(
+                    By.cssSelector(".product-sku__value")
+            );
+
+            WebElement processorElement = product.findElement(
+                    By.xpath(".//dt[normalize-space()='Процесор']/following-sibling::dd")
+            );
+
+            String productCode = (String) js.executeScript(
+                    "return arguments[0].textContent.trim();",
+                    codeElement
+            );
+
+            String processor = (String) js.executeScript(
+                    "return arguments[0].textContent.trim();",
+                    processorElement
+            );
+
+            System.out.println("Товар №" + (i + 1));
+            System.out.println("Код товара: " + productCode);
+            System.out.println("Процессор: " + processor);
+            System.out.println("------------------------");
+        }
+    }
+    }
+
 
 
