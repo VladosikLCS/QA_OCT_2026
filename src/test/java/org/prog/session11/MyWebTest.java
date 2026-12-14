@@ -31,7 +31,6 @@ public class MyWebTest {
         }
     }
 
-    // Задание преподавателя: Cloudflare
     @Test
     public void testCloudFlare() throws InterruptedException {
 
@@ -60,7 +59,6 @@ public class MyWebTest {
         System.out.println("done!");
     }
 
-    // Задание преподавателя: прокрутка страницы через JavaScript
     @Test
     public void js() {
 
@@ -69,8 +67,7 @@ public class MyWebTest {
         js.executeScript("window.scrollBy(0,500)");
     }
 
-    // Задание: найти первые три телефона на ALLO
-    // и вывести код товара и процессор
+
 
 
     @Test
